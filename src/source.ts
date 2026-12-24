@@ -9,6 +9,12 @@ export interface Source {
     read(file: string): Promise<Buffer>;
 }
 
+/** The files that are inside the VPK archives. */
+export interface Archives extends Source {
+    /** Paths of all the files, in the order they have in the archives. */
+    names: string[];
+}
+
 export async function openSource(steam: Steam, { folder, vpk }: GameConfig): Promise<Source> {
     if (!vpk) {
         return {
@@ -17,8 +23,16 @@ export async function openSource(steam: Steam, { folder, vpk }: GameConfig): Pro
         };
     }
 
+    return openArchives(steam, { folder, vpk });
+}
+
+export async function openArchives(
+    steam: Steam,
+    { folder, vpk }: { folder: string; vpk: string },
+): Promise<Archives> {
     const index = new Vpk(vpk, await steam.read(`${folder}/${vpk}`));
     return {
+        names: index.names,
         checksumOf: async file => index.checksumOf(file),
         read: file => index.read(file, (archive, part) => steam.read(`${folder}/${archive}`, part)),
     };

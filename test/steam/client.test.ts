@@ -173,16 +173,33 @@ test("joins the chunks of a file, whatever their order", async () => {
 });
 
 test("every possible part of a file only downloads the chunks it needs", async () => {
-    const { user, steam } = await readAlphabet();
     for (let offset = 0; offset < TEXT.length; offset++) {
         for (let size = 1; offset + size <= TEXT.length; size++) {
-            const before = downloads(user);
+            const { user, steam } = await readAlphabet();
             const part = await steam.read("a.txt", { offset, size });
             assert.equal(part.toString(), TEXT.slice(offset, offset + size));
             const chunks = Math.floor((offset + size - 1) / 4) - Math.floor(offset / 4) + 1;
-            assert.equal(downloads(user) - before, chunks, `${offset} ${size}`);
+            assert.equal(downloads(user), chunks, `${offset} ${size}`);
         }
     }
+});
+
+test("files that are together don't download the same chunk again", async () => {
+    const { user, steam } = await readAlphabet();
+    for (const offset of [0, 1, 2]) await steam.read("a.txt", { offset, size: 2 });
+    assert.equal(downloads(user), 1);
+    assert.equal(steam.downloadedBytes, 100);
+});
+
+test("only the last chunks are kept", async () => {
+    const text = Array.from({ length: 10 }, (_, i) => `${i}...`).join("");
+    const user = new FakeUser({ 10: { "a.txt": text } });
+    const steam = await connect({ app: 1, depots: [10] }, { user });
+    await steam.read("a.txt");
+    assert.equal(downloads(user), 10);
+
+    await steam.read("a.txt", { offset: 36, size: 4 });
+    assert.equal(downloads(user), 11);
 });
 
 test("a part that is out of the file is an error", async () => {

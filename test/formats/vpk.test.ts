@@ -113,3 +113,14 @@ test("other files, other versions and cut indexes are errors", () => {
         assert.throws(() => openVpk(file));
     }
 });
+
+test("the names have the order of the archives", () => {
+    const files = {
+        "c.txt": { content: "3", archive: 1 },
+        "a.txt": { content: "1", archive: 0 },
+        "d.txt": { content: "4", archive: 1 },
+        "b.txt": { content: "2", archive: 0 },
+    };
+    const vpk = openVpk(writeVpk(tempFolder(), files));
+    assert.deepEqual(vpk.names, ["a.txt", "b.txt", "c.txt", "d.txt"]);
+});

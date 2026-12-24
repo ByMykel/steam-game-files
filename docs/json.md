@@ -57,4 +57,4 @@ The trackers of these games already had their own format before this library, an
 | `"one\ntwo"` | A real line break | `\n`, as two characters |
 
 > [!TIP]
-> If you need the exact text of the game, save the [original](options.html#save) too.
+> If you need the exact text of the game, save the [original](files.html#save) too.

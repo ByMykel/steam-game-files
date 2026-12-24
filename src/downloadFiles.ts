@@ -3,7 +3,7 @@ import path from "node:path";
 import { createChecksums, isSameFile, readChecksums } from "./checksums.ts";
 import { parseKeyValues } from "./formats/keyValues.ts";
 import { type GameConfig, getGame } from "./games.ts";
-import { CHECKSUMS_FILE, type DownloadOptions, getOutputs, type Output } from "./options.ts";
+import { type DownloadOptions, getOutputs, type Output } from "./options.ts";
 import { openSource, type Source } from "./source.ts";
 import { connect, type Steam } from "./steam/client.ts";
 
@@ -31,26 +31,30 @@ export async function downloadFilesWith(
         save = ["json"],
         output = "files",
         versionFile = "version.txt",
+        checksumsFile = "files-checksums.json",
         indent,
     }: DownloadOptions,
 ): Promise<DownloadResult> {
     const game = getGame(gameName);
-    const outputs = getOutputs(files, save, versionFile);
+    const outputs = getOutputs(files, save, [versionFile, checksumsFile]);
 
     const steam = await connectTo(game);
     try {
         const version = steam.manifestId;
         const versionPath = path.join(output, versionFile);
+        const checksumsPath = path.join(output, checksumsFile);
+        const savedChecksums = readChecksums(checksumsPath);
         console.log(`Latest version: ${version}`);
-        if (readVersion(versionPath) === version && hasEveryFile(output, outputs)) {
+        if (
+            savedChecksums?.version === version &&
+            hasEveryFile(output, [...outputs, { name: versionFile }])
+        ) {
             console.log("Already downloaded");
             return { version, updated: false };
         }
 
         const source = await openSource(steam, game);
-        const checksums = createChecksums(await getChecksums(source, files), indent);
-        const checksumsPath = path.join(output, CHECKSUMS_FILE);
-        const savedChecksums = readChecksums(checksumsPath);
+        const checksums = createChecksums(version, await getChecksums(source, files), indent);
 
         const changed = files.filter(file => {
             const isSaved = hasEveryFile(output, outputsOf(file, outputs));
@@ -59,7 +63,8 @@ export async function downloadFilesWith(
         console.log(`${changed.length} of ${files.length} files to download`);
 
         fs.mkdirSync(output, { recursive: true });
-        // If this run fails halfway, the old checksums don't match the files anymore
+        // If this run fails halfway, the old checksums don't match the files anymore,
+        // and without them the next run does everything again
         fs.rmSync(checksumsPath, { force: true });
         for (const file of changed) {
             console.log(`Downloading ${file}`);
@@ -70,19 +75,13 @@ export async function downloadFilesWith(
                 console.log(`Saved ${name}`);
             }
         }
-        fs.writeFileSync(checksumsPath, JSON.stringify(checksums, null, 4));
-
-        // The last one, so a run that fails is repeated the next time
         fs.writeFileSync(versionPath, version);
+        fs.writeFileSync(checksumsPath, JSON.stringify(checksums, null, 4));
         console.log(`${(steam.downloadedBytes / 1e6).toFixed(1)} MB downloaded`);
         return { version, updated: true };
     } finally {
         steam.close();
     }
-}
-
-function readVersion(file: string) {
-    return fs.existsSync(file) ? fs.readFileSync(file, "utf8").trim() : null;
 }
 
 async function getChecksums(source: Source, files: string[]) {
@@ -95,7 +94,7 @@ function outputsOf(file: string, outputs: Output[]) {
     return outputs.filter(output => output.file === file);
 }
 
-function hasEveryFile(folder: string, outputs: Output[]) {
+function hasEveryFile(folder: string, outputs: Pick<Output, "name">[]) {
     return outputs.every(({ name }) => fs.existsSync(path.join(folder, name)));
 }
 

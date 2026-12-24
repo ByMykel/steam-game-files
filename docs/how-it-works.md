@@ -7,10 +7,10 @@ description: What happens in a run, step by step.
 
 1. **Checks the options.** If they can't work, it stops before the login
 2. **Logs into Steam** with the account
-3. **Looks at the version.** If it's the same as in `version.txt` and no file is missing, it stops here. This is how most runs end
+3. **Looks at the version.** If it's the same as in the last run and no file is missing, it stops here. This is how most runs end
 4. **Looks for changes.** It compares the checksum of each file with the ones of the last run
 5. **Downloads and saves** only the files that changed, as JSON, as they are, or both
-6. **Saves the version**, the last thing
+6. **Saves the version and the checksums**, the last thing
 7. **Logs off**, also when something failed
 
 The order matters. If a run fails halfway, the version isn't saved, so the next run does everything again.
@@ -19,10 +19,10 @@ The order matters. If a run fails halfway, the version isn't saved, so the next 
 
 Many updates of a game don't change your files, or change only some. Steam and the VPK index have a checksum of each file, a short text that changes when the content does. So the library knows what changed before it downloads anything big.
 
-The checksums of the last run are in `checksums.json`, next to your files.
+The checksums of the last run are in `files-checksums.json`, next to your files.
 
 > [!IMPORTANT]
-> Commit `checksums.json` with your files. Without it, every new version downloads everything again.
+> Commit `files-checksums.json` with your files. Without it, every new version downloads everything again.
 
 A file that didn't change is also downloaded if:
 
@@ -72,7 +72,7 @@ So it downloads the index first, and then only [the parts of the archives](#chun
 
 Each file has a checksum in the index. If what comes out of the archive doesn't match, the file is damaged and the run stops.
 
-In Team Fortress 2 the item files are loose, so there is no index, and they're downloaded one by one.
+In Team Fortress 2 the item files are loose, so there is no index, and they're downloaded one by one. Its images are packed, and their index is `tf2_textures_dir.vpk`.
 
 ## Only a part of each archive {#chunks}
 
@@ -82,6 +82,8 @@ Steam splits every file into chunks of around 1 MB, and each one can be download
 78 chunks, 72 MB   →   12 chunks for items_game.txt
 ```
 
+Files that are together can share a chunk, so the last ones are kept and aren't downloaded twice.
+
 Chunks are also compressed. This is what the trackers download when all their files change:
 
 | Game | Whole archives | Only the chunks |
@@ -90,6 +92,19 @@ Chunks are also compressed. This is what the trackers download when all their fi
 | Dota 2, 3 files | 172 MB | 15 MB |
 
 The index is included. At the end, each run says how much it downloaded.
+
+## Images {#images}
+
+[`downloadImages`](images.html) follows the same steps, and converts each image when it's downloaded. Inside the game they're textures, `.vtex_c` in Counter-Strike 2 and Dota 2 and `.vtf` in Team Fortress 2, saved in different ways:
+
+| In the game | What it does |
+| --- | --- |
+| A PNG or a JPEG | Saves it as it is |
+| Pixels in BGRA | Changes the order of the colors and creates a PNG |
+| Blocks in DXT1 or DXT5 | Decodes them and creates a PNG |
+| An SVG (`.vsvg_c`) | Saves its text |
+
+The big ones are also compressed with LZ4. If a texture has the same image in several sizes, it saves the biggest one.
 
 ## When a download fails {#retries}
 

@@ -9,7 +9,8 @@ export default {
     llms: true,
     nav: [
         { title: "Start here", pages: ["index", "getting-started", "how-it-works"] },
-        { title: "Reference", pages: ["options", "json", "errors", "code"] },
+        { title: "What you can download", pages: ["files", "images"] },
+        { title: "More", pages: ["json", "errors", "code"] },
     ],
     footer: 'Not affiliated with Valve. Source on <a href="https://github.com/ByMykel/steam-game-files">GitHub</a>.',
 };

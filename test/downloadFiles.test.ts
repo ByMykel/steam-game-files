@@ -64,7 +64,7 @@ test("packed files: reads the index and only the archives it needs", async () =>
     assert.deepEqual(fs.readdirSync("files").sort(), [
         "a.json",
         "b.json",
-        "checksums.json",
+        "files-checksums.json",
         "version.txt",
     ]);
     assert.equal(read("b.json"), '{"b":"2"}');
@@ -119,7 +119,11 @@ test("save: the original keeps every byte, and both formats can be saved togethe
         save: ["original"],
         output: "one",
     });
-    assert.deepEqual(fs.readdirSync("one").sort(), ["a.txt", "checksums.json", "version.txt"]);
+    assert.deepEqual(fs.readdirSync("one").sort(), [
+        "a.txt",
+        "files-checksums.json",
+        "version.txt",
+    ]);
     assert.ok(fs.readFileSync("one/a.txt").equals(original));
 
     await fakeSteam(write({ "a.txt": original })).run({
@@ -131,7 +135,7 @@ test("save: the original keeps every byte, and both formats can be saved togethe
     assert.deepEqual(fs.readdirSync("two").sort(), [
         "a.json",
         "a.txt",
-        "checksums.json",
+        "files-checksums.json",
         "version.txt",
     ]);
     assert.ok(fs.readFileSync("two/a.txt").equals(original));
@@ -171,7 +175,7 @@ test("versionFile changes the name of the file with the version", async () => {
     assert.equal((await fakeSteam(source).run(options)).updated, true);
     assert.deepEqual(fs.readdirSync("files").sort(), [
         "a.json",
-        "checksums.json",
+        "files-checksums.json",
         "manifestId.txt",
     ]);
     assert.equal(read("manifestId.txt"), "1");
@@ -179,11 +183,10 @@ test("versionFile changes the name of the file with the version", async () => {
 });
 
 test("nothing is downloaded if the version is the same", async () => {
-    fs.mkdirSync("files");
-    fs.writeFileSync("files/version.txt", "7\r\n");
-    fs.writeFileSync("files/a.json", "{}");
+    const source = write({ "a.txt": '"a" "1"' });
+    await fakeSteam(source, "7").run({ game: "team-fortress", files: ["a.txt"] });
     const steam = fakeSteam(tempFolder(), "7");
-    assert.deepEqual(await steam.run({ game: "dota", files: ["a.txt"] }), {
+    assert.deepEqual(await steam.run({ game: "team-fortress", files: ["a.txt"] }), {
         version: "7",
         updated: false,
     });
@@ -281,10 +284,10 @@ test("a file that didn't change is downloaded if its JSON would be different or 
     fs.rmSync("files/a.json");
     assert.equal(await downloads({ indent: 2 }), 1);
 
-    const checksums = JSON.parse(read("checksums.json"));
+    const checksums = JSON.parse(read("files-checksums.json"));
     assert.equal(checksums.madeWith.library, packageJson.version);
     checksums.madeWith.library = "another";
-    fs.writeFileSync("files/checksums.json", JSON.stringify(checksums));
+    fs.writeFileSync("files/files-checksums.json", JSON.stringify(checksums));
     assert.equal(await downloads({ indent: 2 }), 1);
 });
 
@@ -310,7 +313,7 @@ test("options that can't work fail before the login", async () => {
             { files: ["version.txt"], save: ["original"] },
             /Two files would be saved as version\.txt/,
         ],
-        [{ files: ["checksums.txt"] }, /Two files would be saved as checksums\.json/],
+        [{ files: ["files-checksums.txt"] }, /Two files would be saved as files-checksums\.json/],
         [{ files: ["one/a.txt", "two/a.txt"] }, /Two files would be saved as a\.json/],
         [{ files: ["a.txt", "a.cfg"] }, /Two files would be saved as a\.json/],
     ];
@@ -321,4 +324,19 @@ test("options that can't work fail before the login", async () => {
             message,
         );
     }
+});
+
+test("checksumsFile changes the name, and another version file doesn't stop an update", async () => {
+    const options: DownloadOptions = {
+        game: "team-fortress",
+        files: ["a.txt"],
+        checksumsFile: "data.json",
+    };
+    await fakeSteam(write({ "a.txt": '"a" "1"' })).run(options);
+    assert.deepEqual(fs.readdirSync("files").sort(), ["a.json", "data.json", "version.txt"]);
+
+    // downloadImages saves the same version file
+    fs.writeFileSync("files/version.txt", "2");
+    await fakeSteam(write({ "a.txt": '"a" "2"' }), "2").run(options);
+    assert.equal(read("a.json"), '{"a":2}');
 });

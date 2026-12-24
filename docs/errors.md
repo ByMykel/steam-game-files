@@ -14,6 +14,7 @@ Any error stops the run without saving the version, so you can fix it and run it
 | `files is empty` | Add at least one file |
 | `save has to be a list with some of these: ...` | `save` is empty, or has something else |
 | `Two files would be saved as x.json` | Two files have the same name, or one is repeated |
+| `images is empty` | Add at least one folder or image |
 
 ## Steam {#steam}
 
@@ -31,4 +32,7 @@ Any error stops the run without saving the version, so you can fix it and run it
 | `x isn't in pak01_dir.vpk` | The path is wrong, or the game doesn't have that file anymore |
 | `x is damaged, its CRC is different` | The archive didn't download well, run it again |
 | `x isn't a VPK of version 2` | Valve changed the format of the archives. The library needs an update |
+| `x has no images` | The path of the folder is wrong. A single image needs its extension, like `tag.png` |
+| `x: Unknown texture format 1` | That image has a format that isn't supported. The images of the items don't have this problem |
+| `x: The texture is cut`, `x: The LZ4 data is damaged`, `x: It isn't a VTF` | Valve changed the format of the textures. The library needs an update |
 | `KeyValues: ... on line 1` | The file isn't in Valve's text format, or it's cut. Use `save: ["original"]` for other files |

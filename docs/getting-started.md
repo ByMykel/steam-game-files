@@ -34,7 +34,7 @@ process.exit();
 > [!IMPORTANT]
 > Don't forget `process.exit()`. It closes what the Steam connection leaves open.
 
-[Options](options.html) has everything else you can set.
+This gets [files](files.html). To get the [images](images.html) of the items, use `downloadImages`. The rest of this page is the same for both.
 
 ## 3. Run it {#run}
 

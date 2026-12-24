@@ -2,9 +2,9 @@
 
 # steam-game-files
 
-Get the files of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam, without installing the games.
+Get the files and images of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam, without installing the games.
 
-[Docs](https://bymykel.com/steam-game-files/) · [Getting started](https://bymykel.com/steam-game-files/getting-started.html) · [Options](https://bymykel.com/steam-game-files/options.html) · [For your LLM](https://bymykel.com/steam-game-files/llms-full.txt) · [Report an issue](https://github.com/ByMykel/steam-game-files/issues)
+[Docs](https://bymykel.com/steam-game-files/) · [Getting started](https://bymykel.com/steam-game-files/getting-started.html) · [Files](https://bymykel.com/steam-game-files/files.html) · [Images](https://bymykel.com/steam-game-files/images.html) · [For your LLM](https://bymykel.com/steam-game-files/llms-full.txt) · [Report an issue](https://github.com/ByMykel/steam-game-files/issues)
 
 </div>
 
@@ -13,7 +13,8 @@ Get the files of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam, withou
 
 - **Small downloads.** It gets only the parts of the game that have your files. For Counter-Strike 2, that's 37 MB instead of 598 MB
 - **Only what changed.** When the game has a new version, it skips the files that are the same
-- **JSON or original.** It converts Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format to JSON, saves the files as they are, or both
+- **Files as JSON.** It converts Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format, saves the files as they are, or both
+- **Images as PNG.** It converts the ones of the three games, like the icons of the items
 
 ## Install
 
@@ -25,14 +26,19 @@ It needs [Node.js](https://nodejs.org) 22.18 or later.
 
 ## Use it
 
-Say the game and the files you want:
+Say the game, and the files or images you want:
 
 ```js
-import { downloadFiles } from "steam-game-files";
+import { downloadFiles, downloadImages } from "steam-game-files";
 
 await downloadFiles({
     game: "team-fortress",
     files: ["scripts/items/items_game.txt", "resource/tf_english.txt"],
+});
+
+await downloadImages({
+    game: "team-fortress",
+    images: ["materials/backpack/crafting"],
 });
 process.exit();
 ```
@@ -43,11 +49,16 @@ Set `STEAM_USERNAME` and `STEAM_PASSWORD` to a Steam account that has the game, 
 files/
 ├── items_game.json
 ├── tf_english.json
-├── checksums.json    to download only what changes
-└── version.txt       the version of the game
+├── files-checksums.json    to download only what changes
+└── version.txt             the version of the game
+images/
+├── materials/backpack/crafting/pile_of_junk.png
+├── ...
+├── images-checksums.json
+└── version.txt
 ```
 
-`game` can be `"counter-strike"`, `"team-fortress"` or `"dota"`. The [options](https://bymykel.com/steam-game-files/options.html) page has the rest.
+`game` can be `"counter-strike"`, `"team-fortress"` or `"dota"`. The pages of [files](https://bymykel.com/steam-game-files/files.html) and [images](https://bymykel.com/steam-game-files/images.html) have all the options.
 
 ## Who uses it
 

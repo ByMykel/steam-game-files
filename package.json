@@ -3,7 +3,7 @@
     "version": "0.1.0",
     "private": true,
     "license": "MIT",
-    "description": "Downloads files of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam.",
+    "description": "Downloads files and images of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam.",
     "homepage": "https://bymykel.com/steam-game-files/",
     "repository": "github:ByMykel/steam-game-files",
     "type": "module",

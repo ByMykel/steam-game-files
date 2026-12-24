@@ -9,6 +9,8 @@ export interface GameConfig {
     folder: string;
     /** Index of the archives, for the games that have their files packed. */
     vpk?: string;
+    /** Index of the archives that have the images. */
+    imagesVpk: string;
     parse: ParseOptions;
 }
 
@@ -18,6 +20,7 @@ export const GAMES = {
         depots: [2347770],
         folder: "game/csgo",
         vpk: "pak01_dir.vpk",
+        imagesVpk: "pak01_dir.vpk",
         // The JSON of this game has always been like this, and other projects read it
         parse: { legacy: true },
     },
@@ -26,6 +29,7 @@ export const GAMES = {
         // The files are in the first one. The other is in case Valve moves them
         depots: [441, 232251],
         folder: "tf",
+        imagesVpk: "tf2_textures_dir.vpk",
         parse: { legacy: true },
     },
     dota: {
@@ -35,6 +39,7 @@ export const GAMES = {
         depots: [373301, 381451, 381452, 381453, 381454, 381455],
         folder: "game/dota",
         vpk: "pak01_dir.vpk",
+        imagesVpk: "pak01_dir.vpk",
         // A loot list can have several of these
         parse: {
             arrays: [

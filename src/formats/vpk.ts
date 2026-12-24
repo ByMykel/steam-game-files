@@ -36,9 +36,11 @@ export class Vpk {
         this.#files = readFiles(index);
     }
 
-    /** Paths of all the files. */
+    /** Paths of all the files, in the order they have in the archives. */
     get names() {
-        return [...this.#files.keys()];
+        return [...this.#files]
+            .sort(([, a], [, b]) => a.archive - b.archive || a.offset - b.offset)
+            .map(([name]) => name);
     }
 
     checksumOf(name: string) {

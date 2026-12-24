@@ -3,6 +3,8 @@ import { isDeepStrictEqual } from "node:util";
 
 /** What the saved files were made from, to know which ones have to be made again. */
 export interface Checksums {
+    /** Version of the game they're from. */
+    version: string;
     /** The JSON can change with these, also if the file of the game is the same. */
     madeWith: { library: string; indent: number };
     /** Checksum of each file of the game. */
@@ -13,8 +15,12 @@ const { version: library } = JSON.parse(
     fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"),
 ) as { version: string };
 
-export function createChecksums(files: Record<string, string>, indent = 0): Checksums {
-    return { madeWith: { library, indent }, files };
+export function createChecksums(
+    version: string,
+    files: Record<string, string>,
+    indent = 0,
+): Checksums {
+    return { version, madeWith: { library, indent }, files };
 }
 
 export function readChecksums(path: string): Checksums | null {

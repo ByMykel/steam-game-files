@@ -7,6 +7,8 @@ const PARALLEL_DOWNLOADS = 4;
 /** With the waits in between (2, 8, 32 and 128 seconds) a short problem of Steam isn't an error. */
 const ATTEMPTS = 5;
 const RETRY_DELAY = 2 * 1000;
+/** Small files that are together share chunks, so the last ones are kept. Each one has around 1 MB. */
+const RECENT_CHUNKS = 8;
 
 type SteamGame = Pick<GameConfig, "app" | "depots">;
 
@@ -60,6 +62,7 @@ class SteamConnection implements Steam {
     readonly #game: SteamGame;
     readonly #depotInfo: Record<string, Depot>;
     readonly #retryDelay: number;
+    readonly #recentChunks = new Map<string, Buffer>();
     readonly #filesByDepot = new Map<number, Map<string, ManifestFile>>();
 
     constructor(
@@ -116,11 +119,15 @@ class SteamConnection implements Steam {
     }
 
     async #downloadChunk(depot: number, { sha, cb_compressed }: Chunk, name: string) {
+        const recent = this.#recentChunks.get(sha);
+        if (recent) return recent;
+
         for (let attempt = 1; ; attempt++) {
             try {
                 // It uses a random server and checks the SHA-1
                 const { chunk } = await this.#user.downloadChunk(this.#game.app, depot, sha);
                 this.downloadedBytes += cb_compressed;
+                this.#remember(sha, chunk);
                 return chunk;
             } catch (error) {
                 const message = getMessage(error);
@@ -130,6 +137,14 @@ class SteamConnection implements Steam {
                 console.log(`${message}, waiting ${wait / 1000}s (${attempt}/${ATTEMPTS})`);
                 await delay(wait);
             }
+        }
+    }
+
+    #remember(sha: string, chunk: Buffer) {
+        this.#recentChunks.set(sha, chunk);
+        const [oldest] = this.#recentChunks.keys();
+        if (oldest !== undefined && this.#recentChunks.size > RECENT_CHUNKS) {
+            this.#recentChunks.delete(oldest);
         }
     }
 

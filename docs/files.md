@@ -1,11 +1,15 @@
 ---
-title: Options
-description: Everything downloadFiles accepts, and what it returns.
+title: Files
+description: How to download the data and the texts of a game with downloadFiles.
 ---
 
-## All of them {#all}
+## downloadFiles {#download-files}
+
+It saves any file of the game, as JSON or as it is. The [images](images.html) have their own function.
 
 ```js index.ts
+import { downloadFiles } from "steam-game-files";
+
 await downloadFiles({
     game: "dota",
     files: ["scripts/items/items_game.txt"],
@@ -13,7 +17,10 @@ await downloadFiles({
     output: "static",
     indent: 4,
 });
+process.exit();
 ```
+
+## Options {#options}
 
 | Option | Default | What it is |
 | --- | --- | --- |
@@ -22,9 +29,10 @@ await downloadFiles({
 | `save` | `["json"]` | [How to save them](#save) |
 | `output` | `"files"` | Folder for the files. It's created if it doesn't exist |
 | `versionFile` | `"version.txt"` | File in that folder with the version of the game |
+| `checksumsFile` | `"files-checksums.json"` | File in that folder to know [what changed](how-it-works.html#changes) |
 | `indent` | One line | Spaces of the JSON |
 
-## Files {#files}
+## Which files {#which}
 
 The path starts from a folder of the game, or from inside its archives:
 
