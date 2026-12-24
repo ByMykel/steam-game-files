@@ -1,0 +1,37 @@
+{
+    "name": "steam-game-files",
+    "version": "0.1.0",
+    "private": true,
+    "license": "MIT",
+    "description": "Downloads files of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam.",
+    "homepage": "https://bymykel.com/steam-game-files/",
+    "repository": "github:ByMykel/steam-game-files",
+    "type": "module",
+    "exports": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=22.18"
+    },
+    "scripts": {
+        "docs": "npx --yes github:ByMykel/littledocs build docs",
+        "build": "tsc -p tsconfig.build.json",
+        "prepare": "npm run build",
+        "typecheck": "tsc --noEmit",
+        "format": "prettier --write .",
+        "test": "node --test \"test/**/*.test.ts\""
+    },
+    "dependencies": {
+        "steam-user": "^5.3.0"
+    },
+    "devDependencies": {
+        "@node-steam/vdf": "^2.2.0",
+        "@types/node": "^24.19.5",
+        "prettier": "^3.10.3",
+        "typescript": "^7.1.2"
+    }
+}
