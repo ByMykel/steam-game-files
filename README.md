@@ -67,6 +67,8 @@ images/
 - [counter-strike-file-tracker](https://github.com/ByMykel/counter-strike-file-tracker)
 - [team-fortress-file-tracker](https://github.com/ByMykel/team-fortress-file-tracker)
 - [dota-file-tracker](https://github.com/ByMykel/dota-file-tracker)
+- [counter-strike-image-tracker](https://github.com/ByMykel/counter-strike-image-tracker)
+- [dota-image-tracker](https://github.com/ByMykel/dota-image-tracker)
 
 ## License
 

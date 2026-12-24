@@ -55,13 +55,15 @@ images/
 
 ## Who uses it {#who}
 
-Three repos do the same job, each one for its game. The library has what they have in common, so each repo only says its files:
+These repos track the files and the images of each game. The library has what they have in common, so each repo only says what it needs:
 
-| Repo | Files | Where they are in the game |
+| Repo | What it downloads | Where it is in the game |
 | --- | --- | --- |
 | [counter-strike-file-tracker](https://bymykel.com/counter-strike-file-tracker/) | Items, and texts in 29 languages | Inside VPK archives |
 | [team-fortress-file-tracker](https://bymykel.com/team-fortress-file-tracker/) | Items, texts and war paint names | Loose files |
 | [dota-file-tracker](https://bymykel.com/dota-file-tracker/) | Items and texts | Inside VPK archives |
+| [counter-strike-image-tracker](https://bymykel.com/counter-strike-image-tracker/) | Images of the items | Inside VPK archives |
+| [dota-image-tracker](https://bymykel.com/dota-image-tracker/) | Images of the items | Inside VPK archives |
 
 ## Where to go next {#next}
 

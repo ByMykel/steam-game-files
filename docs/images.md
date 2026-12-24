@@ -108,7 +108,7 @@ The first run saves all of them. After that, when the game has a new version, it
 
 It doesn't look at the images in the folder. If you delete one, for example because you already have it somewhere else, it only comes back when it changes in the game. To get everything again, delete `images-checksums.json`.
 
-If you change `images` or `ignore`, the next run looks for what's missing without waiting for a new version.
+If you change `images` or `ignore`, the next run looks for what's missing without waiting for a new version. That's what `options` is for in `images-checksums.json`: a code that changes when they do.
 
 Images that Valve removes from the game stay in your folder.
 
