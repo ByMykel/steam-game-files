@@ -1,3 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="1" fill="#71717a" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 5 57 57">
+  <g transform="translate(29 21) rotate(10) scale(1.08)">
+    <rect width="30" height="32" rx="2" fill="#5a8f45"/>
+    <path d="M3 3h24v21l-5-3-4 4-7-8-8 6z" fill="#d3ebc9"/>
+    <path d="M3 29V23l8-9 7 8 4-4 5 6v5z" fill="#3e6a2e"/>
+    <circle cx="20.5" cy="9.5" r="3.2" fill="#f2c14e"/>
+  </g>
+  <g transform="translate(4 9) rotate(-8) scale(1.12)">
+    <path d="M2 0h16l1 9 9 1v24a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#e8f1f7"/>
+    <path d="M18 0l10 10H20a2 2 0 0 1-2-2z" fill="#8fc1e0"/>
+    <path d="M6 17h16v3.5H6zM6 24h16v3.5H6z" fill="#5885a2"/>
+  </g>
 </svg>

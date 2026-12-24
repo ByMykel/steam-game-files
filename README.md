@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/favicon.svg" alt="" width="112" height="112">
+
 # steam-game-files
 
 Get the files and images of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam, without installing the games.
