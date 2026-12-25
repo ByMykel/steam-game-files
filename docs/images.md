@@ -14,7 +14,6 @@ await downloadImages({
     game: "counter-strike",
     images: ["panorama/images/econ/tools"],
 });
-process.exit();
 ```
 
 ```txt Result

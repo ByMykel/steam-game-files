@@ -20,9 +20,12 @@ Any error stops the run without saving the version, so you can fix it and run it
 
 | Error | What to do |
 | --- | --- |
-| `InvalidPassword` | Check the account |
+| `Login: InvalidPassword` | Check the username and the password. In a terminal, a `$` or a quote inside it can change it |
+| `Login: the account asks for a Steam Guard code...` | Use an account without Steam Guard |
+| `Login: RateLimitExceeded`, `Login: AccountLoginDeniedThrottle` | Too many logins. Wait some time before you run it again |
+| `Depot 1: Steam doesn't give access to its files`, `Key of the depot 1: AccessDenied` | The account doesn't have the game. |
 | `x isn't in the depots 1, 2` | Check the path. If it's right, Valve moved the file |
-| `Steam has no data of the app 1`, `The depot 1 has no public version` | Valve changed something in the game. The library needs an update |
+| `App 1: Steam has no data of the app 1`, `The depot 1 has no public version` | Valve changed something in the game. The library needs an update |
 | `x: ...` after five tries | The download failed. It's usually Steam, so run it again later |
 
 ## Files {#files}

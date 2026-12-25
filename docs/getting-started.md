@@ -3,7 +3,7 @@ title: Getting started
 description: From an empty folder to the files of a game.
 ---
 
-You need [Node.js](https://nodejs.org) 22.18 or later, which runs TypeScript without a build, and a Steam account that has the game.
+You need [Node.js](https://nodejs.org) 22.18 or later, which runs TypeScript without a build, and a Steam account that has the game and doesn't use Steam Guard.
 
 > [!WARNING]
 > Use a Steam account only for this, not your own. Its password goes in the settings of your project.
@@ -28,11 +28,7 @@ await downloadFiles({
         "resource/tf_english.txt",
     ],
 });
-process.exit();
 ```
-
-> [!IMPORTANT]
-> Don't forget `process.exit()`. It closes what the Steam connection leaves open.
 
 This gets [files](files.html). To get the [images](images.html) of the items, use `downloadImages`. The rest of this page is the same for both.
 

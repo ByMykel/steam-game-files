@@ -17,7 +17,6 @@ await downloadFiles({
     output: "static",
     indent: 4,
 });
-process.exit();
 ```
 
 ## Options {#options}

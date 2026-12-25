@@ -42,10 +42,9 @@ await downloadImages({
     game: "team-fortress",
     images: ["materials/backpack/crafting"],
 });
-process.exit();
 ```
 
-Set `STEAM_USERNAME` and `STEAM_PASSWORD` to a Steam account that has the game, and run it. Use an account only for this, not your own.
+Set `STEAM_USERNAME` and `STEAM_PASSWORD` to a Steam account that has the game and doesn't use Steam Guard, and run it. Use an account only for this, not your own.
 
 ```
 files/
@@ -69,6 +68,12 @@ images/
 - [dota-file-tracker](https://github.com/ByMykel/dota-file-tracker)
 - [counter-strike-image-tracker](https://github.com/ByMykel/counter-strike-image-tracker)
 - [dota-image-tracker](https://github.com/ByMykel/dota-image-tracker)
+
+## Credits
+
+Steam doesn't document how to log in or download its files. This library can do it thanks to [steam-user](https://github.com/DoctorMcKay/node-steam-user) and [steam-session](https://github.com/DoctorMcKay/node-steam-session), by [DoctorMcKay](https://github.com/DoctorMcKay).
+
+Both do a lot more than logging in and downloading files, which is all we need here. So we wrote our own small version of that part, instead of adding bigger dependencies.
 
 ## License
 

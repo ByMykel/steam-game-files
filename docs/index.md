@@ -29,7 +29,6 @@ await downloadImages({
     game: "team-fortress",
     images: ["materials/backpack/crafting"],
 });
-process.exit();
 ```
 
 ```txt Result

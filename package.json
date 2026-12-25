@@ -45,9 +45,6 @@
         "format": "prettier --write .",
         "test": "node --test \"test/**/*.test.ts\""
     },
-    "dependencies": {
-        "steam-user": "^5.3.0"
-    },
     "devDependencies": {
         "@node-steam/vdf": "^2.2.0",
         "@types/node": "^24.19.5",
