@@ -4,7 +4,10 @@ export default {
     url: "https://bymykel.com/steam-game-files/",
     repo: "https://github.com/ByMykel/steam-game-files",
     assets: ["favicon.svg", "favicon.ico", "apple-touch-icon.png"],
-    links: [{ label: "Privacy", url: "https://bymykel.com/privacy/", icon: "shield", sameTab: true }],
+    links: [
+        { label: "npm", url: "https://www.npmjs.com/package/steam-game-files", icon: "package" },
+        { label: "Privacy", url: "https://bymykel.com/privacy/", icon: "shield", sameTab: true },
+    ],
     pager: true,
     llms: true,
     nav: [

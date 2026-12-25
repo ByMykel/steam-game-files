@@ -1,11 +1,29 @@
 {
     "name": "steam-game-files",
     "version": "0.1.0",
-    "private": true,
-    "license": "MIT",
     "description": "Downloads files and images of Counter-Strike 2, Team Fortress 2 and Dota 2 from Steam.",
+    "keywords": [
+        "steam",
+        "valve",
+        "counter-strike",
+        "cs2",
+        "team-fortress",
+        "tf2",
+        "dota2",
+        "vpk",
+        "vdf",
+        "keyvalues"
+    ],
     "homepage": "https://bymykel.com/steam-game-files/",
-    "repository": "github:ByMykel/steam-game-files",
+    "bugs": {
+        "url": "https://github.com/ByMykel/steam-game-files/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ByMykel/steam-game-files.git"
+    },
+    "license": "MIT",
+    "author": "ByMykel",
     "type": "module",
     "exports": {
         "types": "./dist/index.d.ts",
@@ -19,8 +37,10 @@
     },
     "scripts": {
         "docs": "npx --yes github:ByMykel/littledocs build docs",
-        "build": "tsc -p tsconfig.build.json",
+        "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+        "build": "npm run clean && tsc -p tsconfig.build.json",
         "prepare": "npm run build",
+        "prepublishOnly": "npm run typecheck && npm test",
         "typecheck": "tsc --noEmit",
         "format": "prettier --write .",
         "test": "node --test \"test/**/*.test.ts\""

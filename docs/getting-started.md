@@ -11,7 +11,7 @@ You need [Node.js](https://nodejs.org) 22.18 or later, which runs TypeScript wit
 ## 1. Install it {#install}
 
 ```sh Terminal
-npm install github:ByMykel/steam-game-files
+npm install steam-game-files
 ```
 
 Your `package.json` also needs `"type": "module"`.

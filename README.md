@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/favicon.svg" alt="" width="112" height="112">
+<img src="https://bymykel.com/steam-game-files/favicon.svg" alt="" width="112" height="112">
 
 # steam-game-files
 
@@ -21,7 +21,7 @@ Get the files and images of Counter-Strike 2, Team Fortress 2 and Dota 2 from St
 ## Install
 
 ```
-npm install github:ByMykel/steam-game-files
+npm install steam-game-files
 ```
 
 It needs [Node.js](https://nodejs.org) 22.18 or later.

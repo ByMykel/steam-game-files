@@ -40,7 +40,7 @@ Each folder does one thing. `formats` doesn't know about Steam, and `steam` does
 
 ## Building it {#build}
 
-The code is TypeScript, and `npm run build` turns it into JavaScript in `dist`. That's needed because Node runs TypeScript files directly, but not the ones of an installed package. npm does it by itself when you install it from GitHub.
+The code is TypeScript, and `npm run build` turns it into JavaScript in `dist`. That's needed because Node runs TypeScript files directly, but not the ones of an installed package. npm does it by itself before it publishes a version.
 
 ## Tests {#tests}
 
