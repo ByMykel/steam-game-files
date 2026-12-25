@@ -20,8 +20,6 @@ for (const subject of git("log", "--reverse", "--format=%s", `${previous}..${tag
 }
 if (!changes.length) changes.push("- Small internal changes");
 
-console.log(`## What's changed
-
-${changes.join("\n")}
+console.log(`${changes.join("\n")}
 
 **Full changelog**: [${previous}...${tag}](${REPO}/compare/${previous}...${tag})`);
